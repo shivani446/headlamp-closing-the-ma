@@ -1,25 +1,25 @@
-# Audit-only policy (blocks nothing). Background scans existing Deployments and
-# writes PolicyReports, which the Kyverno plugin shows per workload.
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+# Audit-only policy (blocks nothing). Kyverno 1.20+ only accepts the CEL-based
+# policies.kyverno.io types. Background scan writes PolicyReports for existing Deployments.
+apiVersion: policies.kyverno.io/v1beta1
+kind: ValidatingPolicy
 metadata:
   name: require-team-label
-  annotations:
-    policies.kyverno.io/title: Require a team label
-    policies.kyverno.io/description: Every Deployment must say which team owns it.
 spec:
-  background: true
-  rules:
-    - name: check-team-label
-      match:
-        any:
-          - resources:
-              kinds: ["Deployment"]
-              namespaces: ["team-*", "podinfo", "frontend"]
-      validate:
-        failureAction: Audit
-        message: "Deployments need a 'team' label so we know who owns them."
-        pattern:
-          metadata:
-            labels:
-              team: "?*"
+  validationActions: [Audit]
+  evaluation:
+    background:
+      enabled: true
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values: [team-payments, team-search, podinfo, frontend]
+    resourceRules:
+      - apiGroups: [apps]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [deployments]
+  validations:
+    - expression: "has(object.metadata.labels) && 'team' in object.metadata.labels"
+      message: "Deployments need a 'team' label so we know who owns them."
