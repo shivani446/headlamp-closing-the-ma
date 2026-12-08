@@ -53,7 +53,7 @@ kubectl --context $C apply -f manifests/eco-keda.yaml
 
 # ---------------- Velero + MinIO ----------------
 say "MinIO (backup storage)"
-load minio/minio:latest
+load cgr.dev/chainguard/minio:latest; load cgr.dev/chainguard/minio-client:latest
 kubectl --context $C apply -f manifests/eco-minio.yaml
 kubectl --context $C -n minio rollout status deploy/minio --timeout=5m
 
