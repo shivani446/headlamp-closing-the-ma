@@ -1,0 +1,22 @@
+# One finished backup + a nightly schedule, so the Velero plugin has history to show.
+apiVersion: velero.io/v1
+kind: Backup
+metadata:
+  name: team-payments-demo
+  namespace: velero
+spec:
+  includedNamespaces: ["team-payments"]
+  storageLocation: default
+  ttl: 720h0m0s
+---
+apiVersion: velero.io/v1
+kind: Schedule
+metadata:
+  name: nightly-teams
+  namespace: velero
+spec:
+  schedule: "0 2 * * *"
+  template:
+    includedNamespaces: ["team-payments", "team-search"]
+    storageLocation: default
+    ttl: 168h0m0s

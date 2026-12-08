@@ -1,0 +1,8 @@
+*.kubeconfig
+*kubeconfig*.yaml
+headlamp-demo.yaml
+*token*.txt
+ma-plugin/node_modules/
+ma-plugin/package-lock.json
+*.tar
+*.tgz

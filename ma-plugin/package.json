@@ -1,0 +1,16 @@
+{
+  "name": "ma-plugin",
+  "version": "0.1.0",
+  "description": "Closing the Ma (間): GitOps owner, Flux status and environment badge in Headlamp",
+  "scripts": {
+    "start": "headlamp-plugin start",
+    "build": "headlamp-plugin build",
+    "package": "headlamp-plugin package",
+    "tsc": "headlamp-plugin tsc",
+    "lint": "headlamp-plugin lint"
+  },
+  "keywords": ["headlamp", "headlamp-plugin", "kubernetes", "flux"],
+  "devDependencies": {
+    "@kinvolk/headlamp-plugin": "^0.14.0"
+  }
+}

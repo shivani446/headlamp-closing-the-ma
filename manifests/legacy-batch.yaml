@@ -1,0 +1,21 @@
+# Applied by hand in PROD only, NOT via Flux.
+# This is the "Ma": it runs and costs money, but it isn't in Git.
+# The ma-plugin "GitOps" column shows it as "Not in Git".
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: legacy-batch
+  namespace: team-search
+  annotations:
+    note: "kubectl apply'd during an incident in 2025. Nobody remembers why."
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: legacy-batch } }
+  template:
+    metadata: { labels: { app: legacy-batch } }
+    spec:
+      containers:
+        - name: app
+          image: registry.k8s.io/pause:3.10
+          resources:
+            requests: { cpu: 300m, memory: 384Mi }

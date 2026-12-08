@@ -1,0 +1,13 @@
+# Prometheus scrape job for OpenCost (same as opencost/kubernetes/prometheus/extraScrapeConfigs.yaml)
+extraScrapeConfigs: |
+  - job_name: opencost
+    honor_labels: true
+    scrape_interval: 1m
+    scrape_timeout: 10s
+    metrics_path: /metrics
+    scheme: http
+    dns_sd_configs:
+    - names:
+      - opencost.opencost
+      type: 'A'
+      port: 9003

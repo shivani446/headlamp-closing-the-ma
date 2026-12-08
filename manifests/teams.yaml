@@ -1,0 +1,47 @@
+# Team workloads with resource requests, so OpenCost has something to price.
+# Tiny pause image: costs nothing to run, but "requests" drive the cost model.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-payments
+  labels: { team: payments }
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-search
+  labels: { team: search }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-api
+  namespace: team-payments
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: payments-api } }
+  template:
+    metadata: { labels: { app: payments-api } }
+    spec:
+      containers:
+        - name: app
+          image: registry.k8s.io/pause:3.10
+          resources:
+            requests: { cpu: 250m, memory: 256Mi }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: search-indexer
+  namespace: team-search
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: search-indexer } }
+  template:
+    metadata: { labels: { app: search-indexer } }
+    spec:
+      containers:
+        - name: app
+          image: registry.k8s.io/pause:3.10
+          resources:
+            requests: { cpu: 500m, memory: 512Mi }

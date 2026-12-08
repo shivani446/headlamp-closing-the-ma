@@ -1,0 +1,35 @@
+# A batch worker that KEDA scales on a schedule: 2 replicas during Tokyo office hours, 0 otherwise.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: report-generator
+  namespace: team-search
+spec:
+  replicas: 0
+  selector: { matchLabels: { app: report-generator } }
+  template:
+    metadata: { labels: { app: report-generator } }
+    spec:
+      containers:
+        - name: app
+          image: registry.k8s.io/pause:3.10
+          resources:
+            requests: { cpu: 100m, memory: 64Mi }
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: report-generator
+  namespace: team-search
+spec:
+  scaleTargetRef:
+    name: report-generator
+  minReplicaCount: 0
+  maxReplicaCount: 2
+  triggers:
+    - type: cron
+      metadata:
+        timezone: Asia/Tokyo
+        start: "0 9 * * *"
+        end: "0 18 * * *"
+        desiredReplicas: "2"
